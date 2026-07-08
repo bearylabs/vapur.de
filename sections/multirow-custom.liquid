@@ -1,4 +1,3 @@
-{{ 'component-image-with-text.css' | asset_url | stylesheet_tag }}
 {{ 'section-multirow-custom.css' | asset_url | stylesheet_tag }}
 
 {%- style -%}
@@ -15,115 +14,96 @@
   }
 {%- endstyle -%}
 
-{%- liquid
-  if section.settings.image_layout contains 'right'
-    assign odd_class = ' image-with-text__grid--reverse'
-  else
-    assign even_class = ' image-with-text__grid--reverse'
-  endif
-
-  if section.settings.row_color_scheme == section.settings.section_color_scheme
-    assign no_content_background = true
-  endif
-
-  if settings.text_boxes_shadow_opacity == 0 and settings.text_boxes_border_thickness == 0 or settings.text_boxes_border_opacity == 0
-    assign no_content_styles = true
-  endif
-
-  if settings.text_boxes_border_thickness > 0 and settings.text_boxes_border_opacity > 0 and settings.media_border_thickness > 0 and settings.media_border_opacity > 0
-    assign borders_class = ' collapse-borders'
-  endif
-
-  if no_content_background and no_content_styles
-    assign padding_class = ' collapse-padding'
-  endif
-
-  unless no_content_background and no_content_styles
-    assign corners_class = ' collapse-corners'
-  endunless
--%}
-
-<div class="multirow section-{{ section.id }}-padding gradient color-{{ section.settings.section_color_scheme }}">
-  <div class="multirow__inner page-width">
-    {%- for block in section.blocks -%}
-      <div
-        class="image-with-text isolate{{ borders_class }}{{ corners_class }}{{ padding_class }}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
-        {{ block.shopify_attributes }}
-      >
-        <div class="image-with-text__grid grid grid--gapless grid--1-col grid--{% if section.settings.desktop_image_width == 'medium' %}2-col-tablet{% else %}3-col-tablet{% endif %}{% if section.settings.image_layout contains 'alternate' %}{% cycle odd_class, even_class %}{% else %}{{ odd_class }}{% endif %}">
-          <div class="image-with-text__media-item image-with-text__media-item--{{ section.settings.desktop_image_width }} image-with-text__media-item--{{ section.settings.desktop_content_position }} grid__item">
-            <div
-              class="image-with-text__media image-with-text__media--{{ section.settings.image_height }} gradient color-{{ section.settings.row_color_scheme }} global-media-settings{% if block.settings.image != blank %} media{% else %} image-with-text__media--placeholder placeholder{% endif %}"
-              {% if section.settings.image_height == 'adapt' and block.settings.image != blank %}
-                style="padding-bottom: {{ 1 | divided_by: block.settings.image.aspect_ratio | times: 100 }}%;"
-              {% endif %}
-            >
+<div class="multirow-collection-board section-{{ section.id }}-padding gradient color-{{ section.settings.section_color_scheme }}">
+  <div class="page-width">
+    <div class="multirow-collection-board__grid" role="list">
+      {%- for block in section.blocks -%}
+        <article
+          class="multirow-card isolate gradient color-{{ section.settings.row_color_scheme }}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+          role="listitem"
+          {{ block.shopify_attributes }}
+        >
+          {%- if block.settings.link != blank -%}
+            <a class="multirow-card__media-link" href="{{ block.settings.link }}" aria-label="{{ block.settings.heading | strip_html | escape }}">
+          {%- else -%}
+            <div class="multirow-card__media-link">
+          {%- endif -%}
+            <div class="multirow-card__media{% if block.settings.image != blank %} media{% else %} placeholder{% endif %}">
               {%- if block.settings.image != blank -%}
                 {%- capture sizes -%}
-                  (min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 100 | divided_by: 2 }}px,
-                  (min-width: 750px) calc((100vw - 130px) / 2), calc((100vw - 50px) / 2)
+                  (min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 80 | divided_by: 3 }}px,
+                  (min-width: 990px) calc((100vw - 120px) / 3),
+                  (min-width: 750px) calc((100vw - 80px) / 2),
+                  calc(100vw - 30px)
                 {%- endcapture -%}
                 {{
                   block.settings.image
-                  | image_url: width: 1500
-                  | image_tag: sizes: sizes, widths: '165, 360, 535, 750, 1070, 1500'
+                  | image_url: width: 1200
+                  | image_tag:
+                    loading: 'lazy',
+                    sizes: sizes,
+                    widths: '360, 535, 720, 940, 1200',
+                    class: 'multirow-card__image'
                 }}
               {%- else -%}
-                {{ 'detailed-apparel-1' | placeholder_svg_tag: 'placeholder-svg' }}
+                {{ 'detailed-apparel-1' | placeholder_svg_tag: 'placeholder-svg multirow-card__placeholder' }}
               {%- endif -%}
             </div>
-          </div>
-          <div class="image-with-text__text-item grid__item">
-            <div class="image-with-text__content image-with-text__content--{{ section.settings.desktop_content_position }} image-with-text__content--desktop-{{ section.settings.desktop_content_alignment }} image-with-text__content--mobile-{{ section.settings.mobile_content_alignment }} image-with-text__content--{{ section.settings.image_height }} content-container{% unless no_content_background and no_content_styles %} gradient color-{{ section.settings.row_color_scheme }}{% else %} background-transparent{% endunless %}">
-              {%- if block.settings.caption != blank -%}
-                <p class="image-with-text__text image-with-text__text--caption caption-with-letter-spacing caption-with-letter-spacing--medium">
-                  {{ block.settings.caption | escape }}
-                </p>
-              {%- endif -%}
-              {%- if block.settings.heading != blank -%}
-                <h2 class="image-with-text__heading {{ section.settings.heading_size }} rte">
-                  {{ block.settings.heading }}
-                </h2>
-              {%- endif -%}
-              {%- if block.settings.text != blank -%}
-                <div class="image-with-text__text rte {{ section.settings.text_style }}">{{ block.settings.text }}</div>
-              {%- endif -%}
-              {%- if block.settings.link_label != blank -%}
-                <a
-                  {% if block.settings.link == blank %}
-                    role="link" aria-disabled="true"
-                  {% else %}
-                    href="{{ block.settings.link }}"
-                  {% endif %}
-                  class="multirow__link"
-                >
-                  {{ block.settings.link_label | escape }}
-                  <span class="multirow__arrow">
-                    <svg
-                      aria-hidden="true"
-                      focusable="false"
-                      xmlns="http://www.w3.org/2000/svg"
-                      width="14"
-                      height="14"
-                      viewBox="0 0 16 16"
-                      fill="none"
-                    >
-                      <path
-                        d="M3 8H13M13 8L8.5 3.5M13 8L8.5 12.5"
-                        stroke="currentColor"
-                        stroke-width="1.5"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                      />
-                    </svg>
-                  </span>
-                </a>
-              {%- endif -%}
+          {%- if block.settings.link != blank -%}
+            </a>
+          {%- else -%}
             </div>
+          {%- endif -%}
+
+          <div class="multirow-card__content multirow-card__content--desktop-{{ section.settings.desktop_content_alignment }} multirow-card__content--mobile-{{ section.settings.mobile_content_alignment }}">
+            {%- if block.settings.caption != blank -%}
+              <p class="multirow-card__caption caption-with-letter-spacing caption-with-letter-spacing--medium">
+                {{ block.settings.caption | escape }}
+              </p>
+            {%- endif -%}
+            {%- if block.settings.heading != blank -%}
+              <h2 class="multirow-card__heading {{ section.settings.heading_size }} rte">
+                {{ block.settings.heading }}
+              </h2>
+            {%- endif -%}
+            {%- if block.settings.text != blank -%}
+              <div class="multirow-card__text rte {{ section.settings.text_style }}">{{ block.settings.text }}</div>
+            {%- endif -%}
+            {%- if block.settings.link_label != blank -%}
+              <a
+                {% if block.settings.link == blank %}
+                  role="link" aria-disabled="true"
+                {% else %}
+                  href="{{ block.settings.link }}"
+                {% endif %}
+                class="multirow__link"
+              >
+                {{ block.settings.link_label | escape }}
+                <span class="multirow__arrow">
+                  <svg
+                    aria-hidden="true"
+                    focusable="false"
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="14"
+                    height="14"
+                    viewBox="0 0 16 16"
+                    fill="none"
+                  >
+                    <path
+                      d="M3 8H13M13 8L8.5 3.5M13 8L8.5 12.5"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </span>
+              </a>
+            {%- endif -%}
           </div>
-        </div>
-      </div>
-    {%- endfor -%}
+        </article>
+      {%- endfor -%}
+    </div>
   </div>
 </div>
 
