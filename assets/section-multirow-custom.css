@@ -1,0 +1,28 @@
+.multirow__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 500;
+  text-decoration: none;
+  color: inherit;
+}
+
+.multirow__link:visited,
+.multirow__link:hover,
+.multirow__link:active {
+  color: inherit;
+}
+
+.multirow__arrow {
+  display: inline-flex;
+  transition: transform 0.2s ease;
+}
+
+.multirow__arrow svg {
+  width: 14px;
+  height: 14px;
+}
+
+.multirow__link:hover .multirow__arrow {
+  transform: translateX(4px);
+}

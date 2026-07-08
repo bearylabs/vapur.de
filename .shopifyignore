@@ -1,0 +1,11 @@
+.git/**
+.github/**
+node_modules/**
+.env
+.env.*
+.theme-check.yml
+.shopifyignore
+shopify.theme.toml
+README.md
+flake.nix
+flake.lock

@@ -1,75 +1,192 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
-    "image_banner": {
-      "type": "image-banner",
+    "image_with_text_pitedb": {
+      "type": "hero-with-features",
       "blocks": {
-        "heading": {
-          "type": "heading",
+        "feature_shipping": {
+          "type": "feature",
           "settings": {
-            "heading": "Browse our latest products",
-            "heading_size": "h0"
+            "icon": "truck",
+            "title": "Kostenloser Versand",
+            "description": "Ab 50€ Bestellwert"
           }
         },
-        "button": {
-          "type": "buttons",
+        "feature_payment": {
+          "type": "feature",
           "settings": {
-            "button_label_1": "Shop all",
-            "button_link_1": "shopify://collections/all",
-            "button_style_secondary_1": true,
-            "button_label_2": "",
-            "button_link_2": "",
-            "button_style_secondary_2": false
+            "icon": "lock",
+            "title": "Sichere Bezahlung",
+            "description": "SSL-verschlüsselt"
+          }
+        },
+        "feature_returns": {
+          "type": "feature",
+          "settings": {
+            "icon": "return",
+            "title": "Einfache Retouren",
+            "description": "30 Tage Rückgaberecht"
           }
         }
       },
       "block_order": [
-        "heading",
-        "button"
+        "feature_shipping",
+        "feature_payment",
+        "feature_returns"
       ],
+      "custom_css": [],
+      "name": "Hero with features",
       "settings": {
-        "image_overlay_opacity": 40,
-        "image_height": "large",
-        "desktop_content_position": "bottom-center",
-        "show_text_box": false,
+        "image": "shopify://shop_images/Adobe_Express_-_file.png",
+        "height": "adapt",
+        "desktop_image_width": "medium",
+        "layout": "text_first",
         "image_behavior": "none",
+        "heading": "<strong>Besser schlafen mit VAPUR</strong>",
+        "heading_size": "h1",
+        "text": "<p>Premium Matratzen für besseren Schlaf – jede Nacht.</p>",
+        "text_style": "body",
+        "button_label": "Jetzt entdecken",
+        "button_link": "shopify://collections/matratzen",
+        "button_style_secondary": false,
+        "content_layout": "no-overlap",
+        "desktop_content_position": "middle",
         "desktop_content_alignment": "center",
-        "color_scheme": "scheme-3",
         "mobile_content_alignment": "center",
-        "stack_images_on_mobile": false,
-        "show_text_below": false
+        "section_color_scheme": "scheme-2",
+        "color_scheme": "scheme-2",
+        "feature_color_scheme": "scheme-2",
+        "padding_top": 36,
+        "padding_bottom": 0,
+        "desktop_width_percent": 100,
+        "feature_max_width": 1200,
+        "feature_gap": 40,
+        "feature_gap_mobile": 30,
+        "feature_item_gap": 15,
+        "feature_padding_top": 0,
+        "feature_padding_bottom": 40,
+        "feature_padding_horizontal": 20,
+        "feature_padding_top_mobile": 30,
+        "feature_padding_bottom_mobile": 30,
+        "feature_padding_horizontal_mobile": 15,
+        "feature_icon_size": 40,
+        "feature_title_size": 16,
+        "feature_description_size": 14
       }
     },
-    "featured_collection": {
-      "type": "featured-collection",
+    "collection_list_QeHMzy": {
+      "type": "collection-list",
+      "blocks": {
+        "featured_collection_CRYmdN": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "matratzen"
+          }
+        },
+        "featured_collection_REBMWq": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "kissen"
+          }
+        },
+        "featured_collection_aNf4tG": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "topper"
+          }
+        }
+      },
+      "block_order": [
+        "featured_collection_CRYmdN",
+        "featured_collection_REBMWq",
+        "featured_collection_aNf4tG"
+      ],
+      "disabled": true,
+      "name": "t:sections.collection-list.presets.name",
       "settings": {
-        "title": "Featured products",
-        "heading_size": "h2",
-        "description": "",
-        "show_description": false,
-        "description_style": "body",
-        "collection": "all",
-        "products_to_show": 8,
-        "columns_desktop": 4,
+        "title": "Die VAPUR Schlafkollektion",
+        "heading_size": "h1",
+        "image_ratio": "square",
+        "columns_desktop": 3,
         "color_scheme": "scheme-1",
-        "full_width": false,
-        "show_view_all": true,
-        "view_all_style": "solid",
-        "enable_desktop_slider": false,
-        "swipe_on_mobile": false,
-        "image_ratio": "adapt",
-        "image_shape": "default",
-        "show_secondary_image": true,
-        "show_vendor": false,
-        "show_rating": false,
-        "quick_add": "none",
-        "columns_mobile": "2",
-        "padding_top": 44,
+        "show_view_all": false,
+        "columns_mobile": "1",
+        "swipe_on_mobile": true,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "multirow_custom_Kq9nLp": {
+      "type": "multirow-custom",
+      "blocks": {
+        "row_nyVdGd": {
+          "type": "row",
+          "settings": {
+            "image": "shopify://shop_images/Adobe_Express_-_file.png",
+            "caption": "Premium",
+            "heading": "VAPUR Matratzen",
+            "text": "<p><strong>Erholsamer Schlaf beginnt mit der richtigen Matratze.</strong><br/><br/>Die VAPUR Matratzen verbinden <strong>ergonomische Unterstützung</strong>, hochwertige Materialien und ein angenehmes Schlafklima – für spürbar besseren Schlaf.</p>",
+            "link_label": "Matratzen ansehen",
+            "link": "shopify://collections/matratzen"
+          }
+        },
+        "row_9rHEjE": {
+          "type": "row",
+          "settings": {
+            "image": "shopify://shop_images/PHOTO-2026-03-04-10-44-02_d51c2f43-daed-4a51-9b02-c08e57f92943.jpg",
+            "caption": "Premium",
+            "heading": "VAPUR Kissen",
+            "text": "<p><strong>Das richtige Kissen entlastet Kopf und Nacken.</strong><br/><br/>Die VAPUR Kissen sorgen für <strong>ergonomische Unterstützung</strong> und passen sich deiner Schlafposition für maximalen Komfort an.</p>",
+            "link_label": "Kissen ansehen",
+            "link": "shopify://collections/kissen"
+          }
+        },
+        "row_nrkpAg": {
+          "type": "row",
+          "settings": {
+            "image": "shopify://shop_images/ChatGPT_Image_10._Marz_2026_21_02_07.png",
+            "caption": "Premium",
+            "heading": "VAPUR Topper",
+            "text": "<p><strong>Mehr Komfort für deine Matratze.</strong><br/><br/>Die VAPUR Topper bieten <strong>zusätzliche Druckentlastung</strong> und verbessern spürbar den Liegekomfort deiner Schlafunterlage.</p>",
+            "link_label": "Topper ansehen",
+            "link": "shopify://collections/topper"
+          }
+        }
+      },
+      "block_order": [
+        "row_nyVdGd",
+        "row_9rHEjE",
+        "row_nrkpAg"
+      ],
+      "name": "Multirow Custom",
+      "settings": {
+        "image_height": "medium",
+        "desktop_image_width": "medium",
+        "image_layout": "alternate-left",
+        "heading_size": "h1",
+        "text_style": "body",
+        "button_style": "secondary",
+        "desktop_content_position": "middle",
+        "desktop_content_alignment": "left",
+        "mobile_content_alignment": "left",
+        "section_color_scheme": "",
+        "row_color_scheme": "",
+        "padding_top": 36,
         "padding_bottom": 36
       }
     }
   },
   "order": [
-    "image_banner",
-    "featured_collection"
+    "image_with_text_pitedb",
+    "collection_list_QeHMzy",
+    "multirow_custom_Kq9nLp"
   ]
 }
