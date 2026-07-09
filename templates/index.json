@@ -45,7 +45,7 @@
       "custom_css": [],
       "name": "Hero with features",
       "settings": {
-        "image": "shopify://shop_images/Adobe_Express_-_file.png",
+        "image": "shopify://shop_images/Firefly.png",
         "height": "adapt",
         "desktop_image_width": "medium",
         "layout": "text_first",
@@ -130,7 +130,7 @@
         "row_nyVdGd": {
           "type": "row",
           "settings": {
-            "image": "shopify://shop_images/Adobe_Express_-_file.png",
+            "image": "shopify://shop_images/Adobe_Express_-_file_1.png",
             "caption": "Premium",
             "heading": "VAPUR Matratzen",
             "text": "<p><strong>Erholsamer Schlaf beginnt mit der richtigen Matratze.</strong><br/><br/>Die VAPUR Matratzen verbinden <strong>ergonomische Unterstützung</strong>, hochwertige Materialien und ein angenehmes Schlafklima – für spürbar besseren Schlaf.</p>",
@@ -152,7 +152,7 @@
         "row_nrkpAg": {
           "type": "row",
           "settings": {
-            "image": "shopify://shop_images/ChatGPT_Image_10._Marz_2026_21_02_07.png",
+            "image": "shopify://shop_images/Adobe_Express_-_file_5984fcb0-587d-40c5-bc38-1a4a4021a2c0.png",
             "caption": "Premium",
             "heading": "VAPUR Topper",
             "text": "<p><strong>Mehr Komfort für deine Matratze.</strong><br/><br/>Die VAPUR Topper bieten <strong>zusätzliche Druckentlastung</strong> und verbessern spürbar den Liegekomfort deiner Schlafunterlage.</p>",
@@ -173,7 +173,6 @@
         "image_layout": "alternate-left",
         "heading_size": "h1",
         "text_style": "body",
-        "button_style": "secondary",
         "desktop_content_position": "middle",
         "desktop_content_alignment": "left",
         "mobile_content_alignment": "left",
